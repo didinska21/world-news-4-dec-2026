@@ -379,8 +379,8 @@ def main() -> None:
                   (x + 10, y + 88, x + panel_width - 7, y + 138),
                   25, "bold", leading=26, max_lines=2, minimum=23)
         page.text(f"lead-{story['id']}-deck", story["deck"],
-                  (x + 10, y + 142, x + panel_width - 7, y + 174),
-                  15.2, leading=16.5, max_lines=2, minimum=14.5)
+                  (x + 10, y + 140, x + panel_width - 7, y + 176),
+                  17, leading=18, max_lines=2, minimum=16.5)
         rendered.append(story["id"])
 
     page.text("briefs-heading", "41 MORE REPORTS", (24, 508, 400, 523), 12, "bold")

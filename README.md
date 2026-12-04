@@ -4,11 +4,11 @@
 [![Live rank](https://make.fun/badge/news-image-20261204/didinska21/world-news-4-dec-2026/rank.svg)](https://make.fun/bounty/news-image-20261204)
 [![Live reward](https://make.fun/badge/news-image-20261204/didinska21/world-news-4-dec-2026/reward.svg)](https://make.fun/bounty/news-image-20261204)
 
-An illustrated newspaper for **Friday 4 December 2026**: six lead scenes, 41 numbered briefs, a schematic world map, a key covering 14 regions, and six UTC reading slots. The lead stories cover North Korea's submarine, Venezuela's returning opposition leader, billionaire wealth, Canada's cyberattack, India's legislation, and Gaza's flooding. Every shape and line of code was written fresh during this build.
+A single illustrated front page for **Friday 4 December 2026**, with **47 numbered stories across 14 represented regions**. Six drawn scenes lead on North Korea's submarine, Gonzalez's return to Venezuela, billionaire wealth, Canada's cyberattack, India's legislation, and Gaza's floods. Three columns add 41 briefs; a schematic world map and region key connect the coverage. All artwork and code were written fresh in this session.
 
 ![The World in One Day](entry.png)
 
-The image measures 1024 × 1024 pixels. The six scenes are symbolic illustrations, rather than photographs or claims to document a particular aircraft, building, or vessel. Region codes connect each story to the map key. The UTC strip labels reading slots, not the times of events.
+The 1024 × 1024 PNG uses symbolic scene illustrations and a prominent Friday date line. Six UTC reading slots (00, 04, 08, 12, 16 and 20) organize reading; they carry no event-time claims. The date, lead headlines and recognizable scenes provide the overview at 300 pixels wide; briefs are intended for full-resolution reading.
 
 The 14 regions are North America; Central America & Caribbean; South America; Western Europe; Eastern Europe; Middle East; North Africa; Sub-Saharan Africa; South Asia; East Asia; Southeast Asia; Oceania; Central Asia; and Global. All 14 have at least one story.
 
@@ -22,14 +22,19 @@ Build the image with Python 3 and Pillow 10.2, using installed DejaVu fonts:
 python3 draw_frontpage.py
 ```
 
-The renderer measures every text box and writes a layout audit. The competition entrypoint uses only Node's standard library and the committed PNG:
+The renderer measures ink bounds with `font.getbbox`, wraps text, and asserts every line fits horizontally and vertically, including its final raster coordinates. It checks that story identifiers 1–47 occur exactly once as story identifiers, all 14 keys have coverage, and all supplied first-report dates are 4 December. `layout-audit.json` and `preview-300.png` are generated locally and ignored by Git.
+
+The competition entrypoint uses only Node's standard library and the committed PNG:
 
 ```sh
 MAKEFUN_OUTPUT_DIR=out1 node main.ts
 MAKEFUN_OUTPUT_DIR=out2 node main.ts
 sha256sum entry.png out1/entry.png out2/entry.png
+node verify_runtime.mjs
 ```
 
-Run on Node 22.18 or later. The entrypoint checks PNG signature, dimensions and size, creates the output directory, and writes the same committed bytes every run. It defaults to `/output/entry.png`. Pillow and fonts are build dependencies; the grading run only executes `main.ts`.
+Run on Node 22.18 or later. Before writing, `main.ts` validates the signature, 1 MiB cap, exact dimensions, RGB encoding, every chunk checksum, complete chunk boundaries, consecutive image data, final IEND, bounded decompression and every scanline filter. It creates `$MAKEFUN_OUTPUT_DIR` (default `/output`) and preserves the committed bytes exactly. Source resolution is relative to `main.ts`, so a different working directory does not change the source image. Pillow and fonts are build dependencies; the grading run only executes `main.ts` and reads the committed `entry.png`.
+
+The local kit check requires transcripts even when `/dev/null` is supplied or the flag is omitted. Image and runtime verification can pass independently, but the full transcript gate remains pending the parent's genuine session bundle. [VERIFICATION.md](VERIFICATION.md) records the completed checks and this limitation.
 
 MIT licensed. Payout ownership is recorded in [.makefun/owner.json](.makefun/owner.json).
